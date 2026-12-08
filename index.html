@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Y – Цахилгаан дунд оврын SUV</title>
+<style>
+  :root{
+    --ink:#171a20; --muted:#5c5e62; --line:#d0d1d2; --soft:#f4f4f4; --blue:#3e6ae1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Gotham SSm","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+  img,video{display:block;max-width:100%}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  sup{font-size:.6em;margin-left:1px}
+  .link{text-decoration:underline;text-underline-offset:2px;cursor:default}
+
+  /* Buttons (no navigation) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-width:200px;height:40px;padding:0 24px;border-radius:4px;font-size:14px;font-weight:500;transition:background .25s,box-shadow .25s}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:#3457b1}
+  .btn-light{background:rgba(244,244,244,.85);color:var(--ink)}
+  .btn-light:hover{background:#fff}
+  .btn-outline{box-shadow:inset 0 0 0 3px var(--ink);color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  /* Banner */
+  .banner{background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font-size:14px}
+  .banner b{font-weight:500}
+  .banner .link{margin-left:10px;color:#fff;opacity:.85}
+
+  /* Hero */
+  .hero{position:relative;height:calc(100vh - 40px);min-height:560px;overflow:hidden;background:#000}
+  .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+  .hero-slide.active{opacity:1;z-index:1}
+  .hero-slide img{width:100%;height:100%;object-fit:cover}
+  .hero-copy{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#fff;padding:0 20px}
+  .hero-copy h1{font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:-.5px}
+  .hero-copy p{margin-top:6px;font-size:15px}
+  .hero-copy .ctas{margin-top:28px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .hero-dots{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+  .hero-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+  .hero-dots button.active{background:#fff}
+
+  section{padding:96px 0}
+  .wrap{width:min(1300px,92%);margin:0 auto}
+  .center{text-align:center}
+  h2.big{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.3px}
+  .lead{max-width:780px;margin:14px auto 0;color:var(--muted);font-size:15px}
+  .eyebrow{font-size:15px;color:var(--muted);margin-top:4px}
+
+  /* Media (image / video) */
+  .media{position:relative;border-radius:8px;overflow:hidden;background:#111}
+  .media img,.media video{width:100%;height:100%;object-fit:cover}
+  .vid-toggle{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);opacity:.8;transition:opacity .2s}
+  .vid-toggle:hover{opacity:1}
+
+  /* Meet carousel */
+  .meet-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 4vw 12px;scrollbar-width:none}
+  .meet-track::-webkit-scrollbar{display:none}
+  .meet-card{flex:0 0 min(420px,78vw);scroll-snap-align:start;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4;background:#111}
+  .meet-card img{width:100%;height:100%;object-fit:cover}
+  .meet-card span{position:absolute;left:24px;bottom:24px;color:#fff;font-size:20px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+  .meet-nav{display:flex;justify-content:center;gap:12px;margin-top:20px}
+  .meet-nav button{width:40px;height:40px;border-radius:50%;background:var(--soft);font-size:18px}
+  .meet-nav button:hover{background:#e6e6e6}
+
+  /* Explore toggle */
+  .explore{background:var(--soft)}
+  .tabs{display:inline-flex;gap:4px;background:#fff;padding:4px;border-radius:8px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+  .tabs button{padding:10px 20px;border-radius:6px;font-size:14px;font-weight:500;color:var(--muted);line-height:1.2}
+  .tabs button small{display:block;font-size:11px;font-weight:400}
+  .tabs button.active{background:var(--ink);color:#fff}
+  .explore-img{margin:40px auto 0;border-radius:8px;overflow:hidden;width:100%;aspect-ratio:16/7;background:#ddd}
+  .explore-img img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+  .explore h3{margin-top:32px;font-size:24px;font-weight:500}
+  .explore h3 small{display:block;font-size:14px;color:var(--muted);font-weight:400}
+  .stats{display:flex;justify-content:center;gap:clamp(24px,6vw,96px);margin-top:28px;flex-wrap:wrap}
+  .stat b{font-size:40px;font-weight:500}
+  .stat i{font-style:normal;font-size:18px;margin-left:4px}
+  .stat p{font-size:14px;color:var(--muted)}
+
+  /* Model panels */
+  .panel{display:none}
+  .panel.active{display:block}
+  .feature{padding:96px 0}
+  .feature.dark{background:var(--ink);color:#fff}
+  .feature.dark .lead{color:#b5b7ba}
+  .full-img{margin-top:48px}
+  .full-img img,.full-img video{max-height:80vh}
+  .split{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+  .split.rev{grid-template-columns:1fr 1.3fr}
+  .split.rev .split-media{order:2}
+  .split h2{font-size:clamp(26px,2.8vw,36px);font-weight:500}
+  .split .txt>p{margin-top:14px;color:var(--muted);font-size:15px}
+  .dark .split .txt>p{color:#b5b7ba}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:48px}
+  .col h4{font-size:17px;font-weight:500;margin-bottom:8px}
+  .col p{font-size:14px;color:var(--muted)}
+  .dark .col p{color:#b5b7ba}
+  .col .media{margin-bottom:18px;aspect-ratio:4/3}
+  .list-item{padding:18px 0;border-top:1px solid var(--line)}
+  .dark .list-item{border-color:#393c41}
+  .list-item h4{font-size:16px;font-weight:500}
+  .list-item p{font-size:14px;color:var(--muted);margin-top:4px}
+  .dark .list-item p{color:#b5b7ba}
+  .figures{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;text-align:center}
+  .figures b{font-size:48px;font-weight:500}
+  .figures i{font-style:normal;font-size:20px;margin-left:4px}
+  .figures p{color:var(--muted);font-size:14px}
+
+  /* Specs */
+  .specs h2{font-size:clamp(26px,2.8vw,36px);font-weight:400}
+  .specs h2 strong{font-weight:500}
+  .spec-sub{color:var(--muted);margin-top:6px}
+  .spec-toggle{display:inline-flex;gap:4px;background:var(--soft);padding:4px;border-radius:8px;margin-top:20px}
+  .spec-toggle button{padding:8px 18px;border-radius:6px;font-size:14px;color:var(--muted)}
+  .spec-toggle button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .spec-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;margin-top:40px;align-items:start}
+  .spec-group{padding:24px 0;border-top:1px solid var(--line)}
+  .spec-group:first-child{border-top:0;padding-top:0}
+  .spec-group h5{font-size:17px;font-weight:500;margin-bottom:14px}
+  .spec-rows{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+  .spec-rows dt{font-size:13px;color:var(--muted)}
+  .spec-rows dd{font-size:15px;margin-top:2px}
+  .spec-img{position:sticky;top:24px}
+  .notes{margin-top:48px;font-size:12px;color:var(--muted);display:grid;gap:8px}
+
+  /* End CTA */
+  .end{position:relative;height:90vh;min-height:520px;overflow:hidden;background:#000}
+  .end img{width:100%;height:100%;object-fit:cover}
+  .end .hero-copy{top:12%;bottom:auto}
+
+  /* Footer */
+  footer{padding:40px 0 60px;text-align:center;font-size:12px;color:var(--muted)}
+  footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:28px}
+  footer ul li{cursor:default}
+  .disclaim{max-width:900px;margin:0 auto;display:grid;gap:14px;text-align:left}
+  .disclaim b{color:var(--ink);font-weight:500}
+
+  @media (max-width:900px){
+    .split,.split.rev,.spec-grid{grid-template-columns:1fr}
+    .split.rev .split-media{order:0}
+    .spec-img{position:static}
+    .figures{grid-template-columns:1fr}
+    section,.feature{padding:64px 0}
+    .btn{min-width:160px}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner"><b>Бензин машинаа солиулаад 2,000 миль үнэгүй Supercharging аваарай</b><span class="link">Солилцооны үнэлгээ авах</span></div>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="hero-slide active">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Hero-Desktop-NA.jpg" alt="Model Y L">
+    <div class="hero-copy"><h1>Model Y L Premium</h1><p>Үнэ $63,990-с эхэлнэ<sup>1</sup></p>
+      <div class="ctas"><button class="btn btn-primary">Одоо захиалах</button><button class="btn btn-light">Загваруудыг харьцуулах</button></div></div>
+  </div>
+  <div class="hero-slide">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Hero-Desktop-NA.jpg" alt="Model Y Premium">
+    <div class="hero-copy"><h1>Model Y Premium</h1><p class="link">Жилийн 2.99% хүүтэй санхүүжилт боломжтой</p>
+      <div class="ctas"><button class="btn btn-primary">Одоо захиалах</button><button class="btn btn-light">Загваруудыг харьцуулах</button></div></div>
+  </div>
+  <div class="hero-slide">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Hero-Desktop-NA.jpg" alt="Model Y Performance">
+    <div class="hero-copy"><h1>Model Y Performance</h1><p class="link">Жилийн 3.99% хүүтэй санхүүжилт боломжтой</p>
+      <div class="ctas"><button class="btn btn-primary">Одоо захиалах</button><button class="btn btn-light">Загваруудыг харьцуулах</button></div></div>
+  </div>
+  <div class="hero-slide">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Hero-Desktop-US.jpg" alt="Model Y">
+    <div class="hero-copy"><h1>Model Y</h1><p class="link">Жилийн 2.99% хүүтэй санхүүжилт боломжтой</p>
+      <div class="ctas"><button class="btn btn-primary">Одоо захиалах</button><button class="btn btn-light">Загваруудыг харьцуулах</button></div></div>
+  </div>
+  <div class="hero-dots"></div>
+</header>
+
+<!-- MEET -->
+<section class="meet">
+  <div class="wrap center">
+    <h2 class="big">Model Y-тэй танилцаарай</h2>
+    <p class="eyebrow">Цахилгаан дунд оврын SUV</p>
+    <p class="lead">Бүх Model Y-д байдаг онцлогуудтай танилцаарай.</p>
+  </div>
+  <div class="meet-track" id="meetTrack">
+    <div class="meet-card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Safety-All-Devices-Dark.jpg" alt=""><span>Аюулгүй байдал</span></div>
+    <div class="meet-card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Slide-2-Desktop.png" alt=""><span>Тав тух</span></div>
+    <div class="meet-card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Landing-Carousel-FSD-All-Devices-Global.jpg" alt=""><span>Бүрэн бие даан жолоодлого (хяналттай)</span></div>
+    <div class="meet-card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Slide-Warranty-All-Devices.jpg" alt=""><span>Баталгаа</span></div>
+    <div class="meet-card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Utility-All-Devices-Dark.jpg" alt=""><span>Ашиглалт</span></div>
+    <div class="meet-card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Slide-3-Desktop.png" alt=""><span>Энтертайнмент</span></div>
+  </div>
+  <div class="meet-nav"><button data-dir="-1" aria-label="Өмнөх">&#8249;</button><button data-dir="1" aria-label="Дараах">&#8250;</button></div>
+</section>
+
+<!-- EXPLORE -->
+<section class="explore">
+  <div class="wrap center">
+    <h2 class="big">Model Y-г судлах</h2>
+    <div class="tabs" id="modelTabs">
+      <button data-model="standard">Model Y</button>
+      <button data-model="premium" class="active">Model Y<small>Premium</small></button>
+      <button data-model="yl">Model Y L<small>Premium · Урт тэнхлэг</small></button>
+      <button data-model="performance">Model Y<small>Performance</small></button>
+    </div>
+    <div class="explore-img"><img id="exploreImg" src="" alt="Model Y"></div>
+    <h3 id="exploreName"></h3>
+    <div class="stats" id="exploreStats"></div>
+  </div>
+</section>
+
+<!-- ============ PREMIUM ============ -->
+<div class="panel active" data-panel="premium">
+  <section class="feature">
+    <div class="wrap center">
+      <h2 class="big">Урласан мэт гадна төрх</h2>
+      <p class="lead">Гадна талын өнцөг бүрийг гоо зүй болон аэродинамикийн үүднээс нарийн нямбай зохион бүтээсэн.</p>
+      <div class="media full-img"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Exterior-Desktop-NA.jpg" alt=""></div>
+      <div class="cols" style="text-align:left">
+        <div class="col"><div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Exterior-Carousel-Slide-1-Desktop.png" alt=""></div><h4>Цэвэр шугамууд</h4><p>Урд хэсэг нь гоолиг, цэвэр шугамтай тул урдаас харахад хүчирхэг төрхтэй.</p></div>
+        <div class="col"><div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Exterior-Carousel-Slide-2-Desktop.jpg" alt=""></div><h4>Зөөлөн явалт</h4><p>Түдгэлзүүр, обуд, дугуй хамтдаа ажиллаж зөөлөн явалтыг бий болгоно. Идэвхтэй болон идэвхгүй дуу намсгагч салоныг тусгаарлаж, шивнээ мэт чимээгүй явалтыг өгнө.</p></div>
+        <div class="col"><div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Exterior-Carousel-Slide-3-Desktop.png" alt=""></div><h4>Өвөрмөц гэрэлтүүлэг</h4><p>Машины өргөнийг бүхэлд нь хамарсан ганц гэрэл маань их биеийн хавтангаас шууд бусаар ойж гэрэлтдэг анхны ийм төрлийн хойд гэрэл юм.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature dark">
+    <div class="wrap">
+      <div class="center"><h2 class="big">Дээд зэрэглэлийн тав тух</h2>
+      <p class="lead">Шилэн дээвэр бүхий өргөн салонд долоон хүртэлх<sup>3</sup> хүн тухтай сууна. Дээд зэрэглэлийн материал, дэвшилтэт боломжууд болон бүх талыг тойрсон гэрэлтүүлэг нь салоныг бүхэлд нь шингээсэн орчин болгоно.</p></div>
+      <div class="media full-img" data-video="q_auto:best/Model-Y-Premium-Comfort-Desktop-NA.mp4"></div>
+      <div class="cols">
+        <div class="col"><h4>Аль ч суудалд тухтай</h4><p>Урд болон хойд мэдрэгч дэлгэцээр уур амьсгал, энтертайнментийн тохиргоогоо хялбар удирдана. HEPA шүүлтүүр агаарын чанарыг сайжруулна. Эхний хоёр эгнээнд цахилгаан налуулагчтай, халаалттай суудал байх ба зөөлөн даавуу бүх зорчигчид нэмэлт тав тух өгнө.</p></div>
+        <div class="col"><h4>Бүрэн шингээх дууны орчин</h4><p>Дотогш орж хаалгаа хаахад тусгайлан бүтээсэн акустик шил бүрэн нам гүмийг мэдрүүлнэ. Дуртай дуугаа тоглуулаад салоноо өөрийн хувийн дуу бичлэгийн студи болгоорой.</p></div>
+        <div class="col"><h4>Бүрэн холбогдсон</h4><p>Дуудлага тод сонсогдоно. Өгөгдөл хурдан татагдана. Таныг ойртоход хаалга, тээш онгойно. Холболт болон дохионы хүрээ таныг машинтайгаа үргэлж уялдаатай байлгана. Bluetooth нь таныг болон зорчигчдыг зугаацуулна.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media" data-video="q_auto:best/Model-Y-Premium-Storage-Desktop-NA-7-Seater.mp4"></div>
+      <div class="txt"><h2>Өргөн ачаа тээш</h2><p>76 куб фут ачааны багтаамжтай тул долоон хүртэлх<sup>3</sup> хүн болон тэдний авч явах бүх зүйлийг багтаана. Гар оролцохгүй тээш таныг ойртоход автоматаар онгойх тул цүнх, хүнс, спортын хэрэгсэл гэх мэтийг амархан ачна. Хоёр, гуравдугаар эгнээний<sup>3</sup> суудлыг хавтгай эвхэж нэмэлт зай гаргаарай.</p></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap split rev">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Remote-Desktop-NA.jpg" alt=""></div>
+      <div class="txt"><h2>Хаанаас ч, хэзээ ч алсаас удирдах</h2><p>Утсаа түлхүүр болгон ашиглахаас гадна Tesla аппаар машинаа урьдчилан бэлтгэх, нэвтрэх, хянах боломжтой.</p>
+        <div style="margin-top:20px">
+          <div class="list-item"><h4>Уур амьсгалаа тохируулах</h4><p>Суухаасаа өмнө салоноо халаах эсвэл сэрүүцүүлээрэй. Таныг байхгүй үед тэжээвэр амьтдаа тухтай байлгахын тулд Pet Mode, машиндаа хоноглон кемп хийхдээ салоноо дулаан байлгахын тулд Camp Mode-ыг идэвхжүүлээрэй.</p></div>
+          <div class="list-item"><h4>Нэг товшилтоор цоожлох, онгойлгох</h4><p>Таныг байхгүй үед бусдад нэвтрэх эрх олгоно.</p></div>
+          <div class="list-item"><h4>Бүх зүйлийг хянах</h4><p>Машин хараа хяналтгүй байх үед эргэн тойрноо хянахын тулд Sentry Mode-ыг идэвхжүүлээрэй.</p></div>
+          <div class="list-item"><h4>Цэнэгээ хянах</h4><p>Цэнэглэх хуваариа тохируулж, цэнэглэлтийг эхлүүлэх, зогсоох, явцыг хянана.</p></div>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Safety-Desktop-NA.jpg" alt=""></div>
+      <div class="txt"><h2>Таны аюулгүй байдлын төлөө бүтээгдсэн</h2>
+        <p>Tesla-д аюулгүй байдал хамгийн чухал. Tesla-гийн машин бүр цохилт шингээх бүс, зорчигчийн хэсэгт гадны биет нэвтрэхийг багасгах хатуу бүтэц, зорчигчдыг хамгаалах олон аюулгүйн дэртэй.</p>
+        <p>Идэвхтэй аюулгүй байдлын системүүд мөргөлдөөний хүчийг бууруулах эсвэл ослоос бүрмөсөн сэргийлэхэд тусална. Урд мөргөлдөөний сэрэмжлүүлэг, идэвхтэй яаралтай тоормос, эгнээнээс гарахаас сэргийлэх систем стандартаар суурилагдсан.</p>
+        <p>Идэвхгүй болон идэвхтэй аюулгүй байдлын системүүд хамтдаа Tesla-гийн машинуудыг гэмтэх магадлал хамгийн бага, дэлхийн хамгийн аюулгүй машин болгохоор бүтээгдсэн. <span class="link">Дэлгэрэнгүй</span></p></div>
+    </div>
+  </section>
+
+  <div data-fsd="4"></div>
+  <div data-power="5"></div>
+  <div data-specs="premium"></div>
+
+  <div class="end">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-End-Desktop-NA.jpg" alt="Model Y Premium">
+    <div class="hero-copy"><h1>Model Y Premium</h1><div class="ctas"><button class="btn btn-light">Өөрийнхөө машиныг загварчлах</button></div></div>
+  </div>
+</div>
+
+<!-- ============ PERFORMANCE ============ -->
+<div class="panel" data-panel="performance">
+  <section class="feature dark">
+    <div class="wrap center">
+      <h2 class="big">Дээд зэргийн адреналин</h2>
+      <p class="lead">Model Y Performance таны жолоодлогын хэв маяг, хурд, замын нөхцөлд дасан зохицож, явалтыг тань зөөлөн, зүрхний цохилтыг тань өндөр байлгана.</p>
+      <div class="media full-img" data-video="q_auto:best/Model-Y-Performance-Adrenaline-Desktop-NA-EU-AU-NZ.mp4" data-poster="Model-Y-Performance-Performance-Desktop-NA.jpg"></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Performance-Desktop-NA.jpg" alt=""></div>
+      <div class="txt"><h2>Илүү өндөр гүйцэтгэл</h2><p>Хяналтаа алдалгүй хурдтай давхиарай. Их биеийн рам болон дугуйны байрлалын ачаар Model Y Performance хурц эргэлт, урт тойруу замд жолоодлогод мэдрэмтгий хариу үйлдэл үзүүлнэ.</p></div>
+    </div>
+  </section>
+  <section class="feature">
+    <div class="wrap split rev">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Energy-Desktop.png" alt=""></div>
+      <div class="txt"><h2>Илүү их эрчим хүч</h2><p>Шинэчлэн зохион бүтээсэн батерейн элементүүд нэг цэнэглэлтээр таныг илүү хол аваачна. Илүү их энерги хуримтлуулдаг тул тооцоолсон явах зайг 306 миль (EPA тооцоо) хүртэл нэмэгдүүлнэ.</p></div>
+    </div>
+  </section>
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Suspension-Desktop.png" alt=""></div>
+      <div class="txt"><h2>Дасан зохицох түдгэлзүүр</h2><p>Зам болон таны жолоодлогоос хамаарч өөрчлөгддөг түдгэлзүүрийн ачаар машин өндөр хурдтай болон тэгш бус замд тогтвортой явна.</p></div>
+    </div>
+  </section>
+
+  <section class="feature dark">
+    <div class="wrap">
+      <div class="center"><h2 class="big">Боловсронгуй гүйцэтгэл</h2><p class="lead">Өдөр тутмын явалтад ч, задгай замд ч адил сайн гүйцэтгэл үзүүлэхээр бүтээгдсэн.</p></div>
+      <div class="media full-img" data-video="q_auto:best/Model-Y-Performance-Refined-Desktop-NA.mp4"></div>
+      <div class="cols">
+        <div class="col"><h4>Жинхэнэ хяналт</h4><p>Бараг ямар ч нөхцөл, орчинд жолоодоорой — обуд, дугуй, тоормосны хавчаар хамгийн мэдрэмтгий байхаар бүтээгдсэн тул жолоог илүү нарийн хянана.</p></div>
+        <div class="col"><h4>Дээд зэргийн аэродинамик</h4><p>Илүү аэродинамик урд, хойд хэсэг болон шинэ нүүрстөрөгчийн спойлерын ачаар илүү хурдан, илүү хол явна. Мөн хойд спойлерыг уртасгаснаар агаарын эсэргүүцэл багасч, өндөр хурдтай явахад газарт наалдсан мэт мэдрэмж өгнө.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <div class="center"><h2 class="big">Гар урлалын салон</h2><p class="lead">Model Y Performance-ийн салоны материалуудыг гараар урласан тул гадаргуу, суудал бүр тухтай.</p></div>
+      <div class="media full-img" data-video="q_auto:best/Model-Y-Performance-Interior-Desktop-NA.mp4"></div>
+      <div class="cols">
+        <div class="col"><div class="media" data-video="q_auto:best/Model-Y-Performance-Interior-Carousel-Slide-1-Desktop-NA.mp4"></div><h4>Чанартай тав тух</h4><p>Салоныг дээд зэрэглэлийн материал болон веган арьсаар доторлож, хаалга, самбарт нүүрстөрөгчийн шилэн оруулга хийсэн. Дуу намсгах материал болон акустик шил замын чимээг хааж, салоныг нам гүм байлгах тул та амрах боломжтой.</p></div>
+        <div class="col"><div class="media" data-video="q_auto:best/Model-Y-Performance-Interior-Carousel-Slide-2-Desktop-NA-EU-AU-NZ.mp4"></div><h4>Гүйцэтгэлд бэлэн</h4><p>Эхний эгнээнд халаалттай, агааржуулалттай спорт суудал бий. Нэмэлт хажуугийн түшлэг, дэр эргэлтэнд таныг суудалд тогтвортой барина. Цахилгаан гуяны дэр урд зорчигчдод илүү тав тух өгнө. Хоёрдугаар эгнээнд цоолтуурдсан, халаалттай, цахилгаан налуулагчтай суудал бий.</p></div>
+        <div class="col"><div class="media" data-video="q_auto:best/Model-Y-Performance-Interior-Carousel-Slide-3-Desktop-NA.mp4"></div><h4>Нэг товшилтын зайд</h4><p>Сайжруулсан 16 инчийн төв мэдрэгч дэлгэц нь өндөр нягтралтай, пикселийн нягт өндөр, маш хурдан хариу үйлдэлтэй бөгөөд бараг хүрээгүй загвартай. Хоёрдугаар эгнээнд 8 инчийн мэдрэгч дэлгэц байх тул зорчигчид өөрсдийн тохиргоог хялбар удирдана.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div data-fsd="3" data-fsd-title="Бүрэн бие даан жолоодлого (хяналттай) таныг гэрт тань хүргэе" data-fsd-text="110% зүтгээрэй. Өдрийн төгсгөлд Бүрэн бие даан жолоодлогыг (хяналттай) идэвхжүүлбэл Model Y таныг гэр рүү тань чиглүүлэн хүргэнэ. Бүрэн бие даан жолоодлого (хяналттай) нь нэмэлт боломжуудыг нээнэ. Tesla-гийн бүх машин саад хэт ойртоход ажилладаг автомат яаралтай тоормос, эгнээндээ байлгах эгнээнээс гарахаас сэргийлэх систем зэрэг идэвхтэй аюулгүй байдлын системтэй. Боломжуудын хүртээмж нь тухайн орон нутгийн засгийн газрын зөвшөөрлөөс хамаарна."></div>
+  <div data-power="4"></div>
+  <div data-specs="performance"></div>
+
+  <div class="end">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-End-Desktop.png" alt="Model Y Performance">
+    <div class="hero-copy"><h1>Model Y Performance</h1><div class="ctas"><button class="btn btn-light">Өөрийнхөө машиныг загварчлах</button></div></div>
+  </div>
+</div>
+
+<!-- ============ STANDARD ============ -->
+<div class="panel" data-panel="standard">
+  <section class="feature">
+    <div class="wrap center">
+      <h2 class="big">Таны хүссэн бүхэн</h2>
+      <p class="lead">Хэнд ч, ямар ч аялалд. Спорт маягаар тааруулсан гадна төрх нь хурц шугам, туранхай гадаргуу, налуу дээвэр болон давтагдашгүй үр ашиг өгөх шинэ аэродинамик хайлшин обудтай. Бага эрчим хүч зарцуулж, илүү хол, илүү хурдан хүрнэ.</p>
+      <div class="media full-img" data-video="q_auto/Model-Y-Standard-Everything-Desktop-NA.mp4" data-poster="Model-Y-Standard-Everything-Desktop-NA-Poster.jpg"></div>
+      <div class="cols" style="text-align:left">
+        <div class="col"><h4>Таван суудал</h4><p>Таван хүртэлх хүний суудалтай тул гэр бүл, найз нөхдөө дагуулаарай.</p></div>
+        <div class="col"><h4>Ачаад яв</h4><p>74 куб фут ачааны багтаамжид хүн бүрийн ачаа багтана. Хоёрдугаар эгнээний суудлыг хавтгай эвхэж дугуй, кемпийн хэрэгсэл гэх мэтийг ачаарай.</p></div>
+        <div class="col"><h4>Тухлаад суу</h4><p>Өргөн салон, халаалттай урд суудал, зөөлөн даавуун доторлогоотой зөөлөн, тухтай явалтыг мэдрээрэй.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Efficiency-Desktop.jpg" alt="Намрын замаар явж буй цагаан Model Y."></div>
+      <div class="txt"><h2>Давтагдашгүй үр ашиг</h2><p>Model Y бол АНУ-ын хамгийн үр ашигтай цахилгаан SUV юм.<sup>3</sup> Үр ашиг өндөр байх тусам цаг хугацааны явцад цэнэглэх зардал багасна.</p></div>
+    </div>
+  </section>
+  <section class="feature">
+    <div class="wrap split rev">
+      <div class="media split-media" data-video="q_auto/Model-Y-Standard-More-Desktop-NA.mp4" data-poster="Model-Y-Standard-More-Desktop-NA-Poster.jpg"></div>
+      <div class="txt"><h2>Машинаас илүү</h2><p>Model Y-д бүх зугаа цэнгэл багтсан. Дуртай газартаа зогсоод 16 инчийн төв мэдрэгч дэлгэцээр хөгжим, кино, тоглоом тоглуулаарай.<sup>4</sup> Camp Mode-ыг идэвхжүүлж, стрим үзэх, амрах эсвэл хонох үедээ салоноо тухтай байлгаарай.</p></div>
+    </div>
+  </section>
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media" data-video="q_auto/Model-Y-Standard-Connected-Desktop-NA.mp4" data-poster="Model-Y-Standard-Connected-Desktop-NA-Poster.jpg"></div>
+      <div class="txt"><h2>Үргэлж холбоотой</h2><p>Tesla аппаар утаснаасаа машинаа хаанаас ч хянах, нэвтрэх, удирдах боломжтой.</p>
+        <div style="margin-top:20px">
+          <div class="list-item"><h4>Уур амьсгалыг алсаас удирдах</h4><p>Явахаасаа өмнө салоны температураа тохируулаад тухтай орчинд суугаарай.</p></div>
+          <div class="list-item"><h4>Утас түлхүүр</h4><p>Түлхүүрээ мартахгүй. Ирэхэд утас түлхүүрээр онгойлгох, эсвэл алсын хандалтаар цоожлох, онгойлгох боломжтой.</p></div>
+          <div class="list-item"><h4>Pet Mode</h4><p>Таныг байхгүй үед хамтрагч тэжээвэр амьтнаа аюулгүй, дулаан байлгахын тулд Pet Mode-ыг идэвхжүүлээрэй.</p></div>
+          <div class="list-item"><h4>Sentry Mode</h4><p>Sentry Mode-ыг идэвхжүүлж, машин хараа хяналтгүй байх үед эргэн тойрноо хянаарай.</p></div>
+        </div></div>
+    </div>
+  </section>
+
+  <div data-fsd="5" data-fsd-cam="Илүү аюулгүй байдал, хялбар зогсоол болон Actually Smart Summon зэрэг жолоочид туслах боломжуудад зориулсан сайжруулсан харагдац."></div>
+  <div data-power="6"></div>
+
+  <section class="feature">
+    <div class="wrap split rev">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Safety-Desktop-NA.jpg" alt="Model Y аюулгүй байдал"></div>
+      <div class="txt"><h2>Таны аюулгүй байдлын төлөө бүтээгдсэн</h2>
+        <p>Tesla-д аюулгүй байдал хамгийн чухал. Tesla-гийн машин бүр цохилт шингээх бүс, зорчигчийн хэсэгт гадны биет нэвтрэхийг багасгах хатуу бүтэц, зорчигчдыг хамгаалах олон аюулгүйн дэртэй.</p>
+        <p>Идэвхтэй аюулгүй байдлын системүүд мөргөлдөөний хүчийг бууруулах эсвэл ослоос бүрмөсөн сэргийлэхэд тусална. Урд мөргөлдөөний сэрэмжлүүлэг, идэвхтэй яаралтай тоормос, эгнээнээс гарахаас сэргийлэх систем стандартаар суурилагдсан.</p>
+        <p>Идэвхгүй болон идэвхтэй аюулгүй байдлын системүүд Tesla-гийн машинуудыг гэмтэх магадлал маш бага, дэлхийн хамгийн аюулгүй машин болгохоор бүтээгдсэн. <span class="link">Дэлгэрэнгүй</span></p></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap center">
+      <h2 class="big">Танд хэрэгтэй бүх явах зай</h2>
+      <p class="lead">Нэг цэнэглэлтээр EPA-ийн тооцоолсноор 348 миль хүртэл явж, хаана ч хүрээрэй. Урт аялалдаа Trip Planner ашиглавал таны Tesla замдаа Supercharging зогсоолуудыг нэмж өгнө.</p>
+      <div class="media full-img"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Range-Desktop.jpg" alt="Явах зай"></div>
+      <div class="figures">
+        <div><b>15</b><i>мин</i><p>166 миль хүртэл цэнэглэнэ<sup>7</sup></p></div>
+        <div><b>80,000</b><i>+</i><p>Дэлхий даяарх Supercharger</p></div>
+        <div><b>99</b><i>%</i><p>Supercharger-ийн ажиллах хугацаа</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Affordable-Desktop-NA.jpg" alt=""></div>
+      <div class="txt"><h2>Бензин машинаас хямд</h2><p>Хаана ч хялбар, хямд цэнэглэхээс эхлээд маш бага засвар үйлчилгээ хүртэл — Model Y эзэмших нь ихэвчлэн ижил төстэй бензин машин эзэмшихээс хямд байдаг.</p>
+        <div style="margin-top:20px">
+          <div class="list-item"><h4>Цэнэглэх нь хямд</h4><p>Цахилгаан ихэвчлэн бензинээс хямд байдаг. <span class="link">Шөнөдөө гэртээ цэнэглэх</span> үед хямд цахилгаанаар цэнэглээд, өдрөө хангалттай явах зайтай эхлүүлнэ.</p></div>
+          <div class="list-item"><h4>Засвар үйлчилгээ бараг шаардлагагүй</h4><p>Тос солих, тохируулга хийх, утааны шалгалт өгөх шаардлагагүй. Зөвхөн шил угаагчийн шингэнээ нэмж, дугуйгаа сэлгэхэд л хангалттай. <span class="link">Дэлгэрэнгүй</span></p></div>
+          <div class="list-item"><h4>Солих эд анги цөөн</h4><p>Бензин хөдөлгүүр 1,000 гаруй хөдөлгөөнт эд ангитай бол Tesla-гийн хөтлөгч систем 20 орчим эд ангитай. Хөдөлгөөнт эд анги цөөн байх тусам цаг хугацааны явцад засвар цөөрч, найдвартай байдал нэмэгдэнэ.</p></div>
+        </div></div>
+    </div>
+  </section>
+
+  <div data-specs="standard"></div>
+
+  <div class="end">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-End-Desktop-NA.jpg" alt="Model Y">
+    <div class="hero-copy"><h1>Model Y</h1><div class="ctas"><button class="btn btn-light">Өөрийнхөө машиныг загварчлах</button></div></div>
+  </div>
+</div>
+
+<!-- ============ MODEL Y L ============ -->
+<div class="panel" data-panel="yl">
+  <section class="feature">
+    <div class="wrap">
+      <div class="center"><h2 class="big">Нарийн сонголттой</h2><p class="lead">Гурван өргөн эгнээ, гараар урласан дээд зэрэглэлийн даавуу, маш нам гүм, олон зориулалттай салон нь 89 куб фут<sup>3</sup> ачааны багтаамжтайгаар тав тух болон хадгалах зайг дээд зэргээр хангана.</p></div>
+      <div class="media full-img" data-video="q_auto/Model-Y-L-Hyper-Desktop.mp4" data-poster="Model-Y-L-Hyper-Carousel-Slide-1-Desktop.jpg"></div>
+      <div class="cols">
+        <div class="col"><div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Hyper-Carousel-Slide-1-Desktop.jpg" alt=""></div><h4>Дээд зэргийн тав тух</h4><p>Салоныг толгой, хөлний зай, тав тухыг дээд зэргээр хангахаар зохион бүтээсэн. Хоёрдугаар эгнээний ахмадын суудал цахилгаан гарын түшлэг, нэг товчоор эвхэгдэх, агааржуулалт, халаалттай. Гуравдугаар эгнээ цахилгаан налуулагч, нэг товчоор эвхэгддэг халаалттай суудал, агааржуулалттай уур амьсгалын хяналттай.</p></div>
+        <div class="col"><div class="media" data-video="q_auto/Model-Y-L-Hyper-Carousel-Slide-2-Desktop.mp4"></div><h4>Өргөн, олон зориулалттай салон</h4><p>Уртасгасан тэнхлэг хоорондын зай нь хөлний зай эсвэл ачааны зайн аль нэгийг сонгох боломжтой уян хатан салоныг бий болгоно. Гараар урласан материал, нэг ба хоёрдугаар эгнээний мэдрэгч дэлгэц, дуут удирдлагад зориулсан хоёр ба гуравдугаар эгнээний нэмэлт микрофонтой.</p></div>
+        <div class="col"><div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Hyper-Carousel-Slide-3-Desktop.jpg" alt=""></div><h4>Тайван, нам гүм явалт</h4><p>Акустик шил, шинэчилсэн түдгэлзүүр, дугуй хамтдаа замын чимээг багасгана. Нам гүмийг мэдрэх эсвэл 18 чанга яригч, 1 сабвуфер бүхий Tesla Audio системээрээ дуртай дуугаа сонсоорой.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature dark">
+    <div class="wrap">
+      <div class="center"><h2 class="big">Гоолиг, боловсронгуй</h2><p class="lead">Урт тэнхлэг болон боловсронгуй явах эд анги нь машины тохируулсан гадна төрхийг тодорхойлж, хоёр ба гуравдугаар эгнээний зорчигчдод суух, буухад хялбар болгоно. Электрон дэмпфертэй амортизатор замын нөхцөлд тохируулан илүү сайн явалт өгөх бол динамикаар тааруулсан түдгэлзүүр хоёр ба гуравдугаар эгнээнд нэмэлт тав тух өгнө.</p></div>
+      <div class="media full-img" data-video="q_auto/Model-Y-L-Sleek-Desktop.mp4" data-poster="Model-Y-L-Sleek-Desktop-Poster.jpg"></div>
+      <div class="cols">
+        <div class="col"><div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Sleek-Carousel-Slide-1-Desktop.jpg" alt="Model Y L-ийн хажуу тал."></div><h4>Нэгдмэл үр ашиг</h4><p>Уртасгасан дээврийн шугам болон боловсронгуй их биеийн загвар нь машиныг тойрох агаарын урсгалыг сайжруулж, үр ашгийг нэмэгдүүлэн, явах зайг уртасгана. Хойд спойлер өндөр хурдтай үед өргөх хүчийг бууруулж, гүйцэтгэлийг улам сайжруулна.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div data-power="4"></div>
+
+  <section class="feature">
+    <div class="wrap split">
+      <div class="media split-media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Safety-Desktop-NA.jpg" alt="Аюулгүй байдалд зориулсан загвар"></div>
+      <div class="txt"><h2>Таны аюулгүй байдлын төлөө бүтээгдсэн</h2>
+        <p><span class="link">Tesla-д аюулгүй байдал хамгийн чухал</span>. Tesla-гийн машин бүр цохилт шингээх бүс, зорчигчийн хэсэгт гадны биет нэвтрэхийг багасгах хатуу бүтэц, зорчигчдыг хамгаалах олон аюулгүйн дэртэй.</p>
+        <div style="margin-top:20px">
+          <div class="list-item"><h4>Бүтцийн аюулгүй байдал</h4><p>Бат бөх их биеийн бүтэцтэй бөгөөд гурван эгнээнд бүгдэд нь аюулгүйн дэр бий. Хоёрдугаар эгнээнд цонхны болон бүсэлхийн шугамын нэмэлт дэр, гуравдугаар эгнээнд хажуугийн дэр суурилуулсан. Шалан дээр байрлуулсан батерей хүндийн төвийг намсгаж, онхолдох эрсдэлийг бууруулна.</p></div>
+          <div class="list-item"><h4>Идэвхтэй аюулгүй байдал</h4><p>Мөргөлдөөний хүчийг бууруулах эсвэл ослоос бүрмөсөн сэргийлэхэд туслах идэвхтэй аюулгүй байдлын системтэй. Урд мөргөлдөөний сэрэмжлүүлэг, идэвхтэй яаралтай тоормос, эгнээнээс гарахаас сэргийлэх систем бүгд стандартаар суурилагдсан.</p></div>
+        </div></div>
+    </div>
+  </section>
+
+  <div data-fsd="5"></div>
+  <div data-specs="yl"></div>
+
+  <div class="end">
+    <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-End-Desktop-NA.jpg" alt="Model Y L">
+    <div class="hero-copy"><h1>Model Y L Premium</h1><p>Урт тэнхлэг</p><div class="ctas"><button class="btn btn-light">Өөрийнхөө машиныг загварчлах</button></div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <ul><li>Tesla © 2026</li><li>Нууцлал ба эрх зүй</li><li>Машин эргүүлэн татах</li><li>Холбоо барих</li><li>Мэдээ</li><li>Шинэчлэл авах</li><li>Байршил</li><li>Суралцах</li></ul>
+    <div class="disclaim">
+      <p><b>Бензин машинаа Tesla-гаар солиулаад 2,000 миль үнэгүй Supercharging аваарай</b><br>Урамшуулалд хамрагдахын тулд бензин эсвэл хайбрид машинаа солилцох гүйлгээг бүрэн дуусгасан байх шаардлагатай бөгөөд урамшуулал хэзээ ч өөрчлөгдөх эсвэл дуусч болно. Supercharging миль нь хүлээлгэн өгсөн өдрөөс хойш хоёр жилийн дараа хүчингүй болох ба хойшлуулах, шилжүүлэх, бэлэн мөнгөөр солих боломжгүй. Түгжрэлийн төлбөр зэрэг Supercharging-тэй холбоотой төлбөрүүд хэвээр үйлчилнэ. Хуучин машин болон B2B борлуулалт хамрагдахгүй. Солилцоо ямар нэг шалтгаанаар бүтэхгүй бол урамшууллын милийг цуцалж болно. Бодит миль нь жолоодлогын зан байдал, орчноос хамааран өөр байж болно. Нөхцөл, болзол үйлчилнэ.</p>
+      <p>15 минутад нэмэгдэх явах зайг 65 миль/цаг тогтмол хурдтай хурдны замд явах үеийн машины үр ашигт үндэслэн тооцсон. Бодит явах зай болон цэнэглэлтийн гүйцэтгэл нь Supercharger-ийн төрөл, машины тохиргоо, цэнэгийн түвшин, батерейн температур, хурд, цаг агаар, өндрийн өөрчлөлт зэрэг олон хүчин зүйлээс хамааран өөр байж болно.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const IMG = n => `https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/${n}`;
+const VID = p => `https://digitalassets.tesla.com/tesla-contents/video/upload/f_auto,${p}`;
+const CONNECTIVITY = 'Газрын зураг, навигаци, дуут удирдлага зэрэг их хэмжээний дата ашигладаг зарим боломжид дор хаяж Standard Connectivity шаардлагатай. Үүрэн холбооны дата ашигладаг боломжууд болон гуравдагч талын лицензийн хүртээмж өөрчлөгдөж болно. <span class="link">Standard Connectivity болон түүний хязгаарлалтын талаар дэлгэрэнгүй</span>.';
+const PRICE_NOTE = 'Заасан үнэд хүргэлт, захиалгын төлбөр, татвар болон бусад хураамж ороогүй. Өөрчлөгдөж болно. Model Y L Premium-ийн хүргэлт, захиалгын төлбөрийг оруулсан, татвар болон бусад хураамжийг оруулаагүй эхлэх үнэ $65,630.';
+const FSD_NOTE = 'Бүрэн бие даан жолоодлого (хяналттай) ашиглах үед жолооч үргэлж анхааралтай байх шаардлагатай бөгөөд энэ нь машиныг бүрэн автомат болгодоггүй.';
+const RANGE_NOTE = '15 минутад нэмэгдэх явах зайг тогтмол хурдны өгөгдөлд үндэслэн тооцсон.';
+const EQUIP_NOTE = 'Тоног төхөөрөмжийг тусад нь худалдана.';
+
+/* ---------- Explore data ---------- */
+const MODELS = {
+  standard:{name:'Model Y', img:'Model-Y-Toggle-Standard-Desktop-NA-v2.jpg',
+    stats:[['348','миль','Явах зай (EPA тооцоо)'],['5','-Од','Аюулгүй байдлын үнэлгээ<sup>2</sup>'],['74','куб фут','Ачааны багтаамж']]},
+  premium:{name:'Model Y Premium', img:'Model-Y-Toggle-Premium-Desktop-NA.jpg',
+    stats:[['327','миль','Явах зай (EPA тооцоо)'],['4.3','сек','0-ээс 60 миль/ц'],['169','миль','15 минутын цэнэглэлт<sup>2</sup>']]},
+  yl:{name:'Model Y L Premium', sub:'Урт тэнхлэг', img:'Model-Y-L-Toggle-Desktop.jpg',
+    stats:[['332','миль','Явах зай (EPA тооцоо)'],['6','','Суудал'],['172','миль','15 минутын цэнэглэлт<sup>2</sup>']]},
+  performance:{name:'Model Y Performance', img:'Model-Y-Toggle-Performance-Desktop-NA.jpg',
+    stats:[['306','миль','Явах зай (EPA тооцоо)'],['3.3','сек','0-ээс 60 миль/ц<sup>2</sup>'],['155','миль/ц','Дээд хурд']]}
+};
+
+/* ---------- Specs data ---------- */
+const AWD = 'Хоёр мотортой бүх дугуйн хөтлөгч', RWD = 'Хойд дугуйн хөтлөгч';
+const width = m => `Эвхсэн толь: ${m}"<br>Дэлгэсэн толь: 83.8"`;
+const charging = (kw, text) => ['Цэнэглэлт',[['Supercharging дээд хүчин чадал / Төлбөрийн төрөл',`${kw} кВт дээд; Ашигласнаар төлөх`],text]];
+const warranty = battery => ['Баталгаа',[['Үндсэн машин','4 жил эсвэл 50,000 миль, аль нь түрүүлж хүрэхээр'],['Батерей ба хөтлөгч хэсэг',`8 жил эсвэл ${battery} миль, аль нь түрүүлж хүрэхээр`]],'Дэлгэрэнгүй харах'];
+const SPECS = {
+  premium:{title:'Model Y Premium', variants:{
+    'Бүх дугуйн хөтлөгч':{img:'Model-Y-2-Specs-LR-AWD-Desktop-Imperial.png', groups:[
+      ['Хөтлөгч',[['Явах зай (EPA тооцоо)','327 миль'],['Хурдлалт','0-60 миль/ц 4.3 сек'],['Хөтлөгч',AWD]]],
+      ['Хэмжээ',[['Жин (суурь масс)','4,473 фунт'],['Ачааны багтаамж','76 куб фут'],['Обуд','19" эсвэл 20"'],['Суудал','7 хүртэл суудал'],['Дэлгэц','16" төв мэдрэгч дэлгэц<br>8" хойд мэдрэгч дэлгэц'],['Газраас өндөр','6.6"'],['Нийт өргөн',width('78.0')],['Нийт өндөр','63.9"'],['Нийт урт','188.6"']]],
+      charging(250,['Цэнэглэх хурд','15 минутад 169 миль хүртэл нэмнэ<sup>2</sup>']),
+      warranty('120,000')]},
+    'Хойд дугуйн хөтлөгч':{img:'Model-Y-2-Specs-LR-AWD-Desktop-Imperial.png', groups:[
+      ['Хөтлөгч',[['Явах зай (EPA тооцоо)','355 миль'],['Хурдлалт','0-60 миль/ц 5.4 сек'],['Хөтлөгч',RWD]]],
+      ['Хэмжээ',[['Жин (суурь масс)','4,184 фунт'],['Ачааны багтаамж','76 куб фут'],['Обуд','19" эсвэл 20"'],['Суудал','5 суудал'],['Дэлгэц','16" төв мэдрэгч дэлгэц<br>8" хойд мэдрэгч дэлгэц'],['Газраас өндөр','6.6"'],['Нийт өргөн',width('78.0')],['Нийт өндөр','63.9"'],['Нийт урт','188.6"']]],
+      charging(250,['Цэнэглэх хурд','15 минутад 182 миль хүртэл нэмнэ<sup>2</sup>']),
+      warranty('120,000')]}},
+    notes:[PRICE_NOTE,RANGE_NOTE,'Зөвхөн долоон суудалтай тохиргоотой Model Y Premium бүх дугуйн хөтлөгчид боломжтой.',FSD_NOTE,EQUIP_NOTE]},
+  performance:{title:'Model Y Performance', variants:{
+    'Бүх дугуйн хөтлөгч':{img:'Model-Y-Performance-Specs-Desktop-US-Imperial.png', groups:[
+      ['Хөтлөгч',[['Явах зай (EPA тооцоо)','306 миль'],['Хурдлалт<sup>2</sup>','0-60 миль/ц 3.3 сек'],['Хөтлөгч',AWD]]],
+      ['Хэмжээ',[['Жин (суурь масс)','4,466 фунт'],['Ачааны багтаамж','76 куб фут'],['Обуд','21"'],['Суудал','5 суудал'],['Дэлгэц','16" төв мэдрэгч дэлгэц<br>8" хойд мэдрэгч дэлгэц'],['Газраас өндөр','6"'],['Нийт өргөн',width('78.0')],['Нийт өндөр','63.4"'],['Нийт урт','188.8"']]],
+      charging(250,['Цэнэглэх хурд<sup>5</sup>','15 минутад 144 миль хүртэл нэмнэ']),
+      warranty('120,000')]}},
+    notes:[PRICE_NOTE,'Эхний хөдөлгөөний (rollout) хугацааг хассан.',FSD_NOTE,EQUIP_NOTE,RANGE_NOTE]},
+  standard:{title:'Model Y', variants:{
+    'Хойд дугуйн хөтлөгч':{img:'Model-Y-Standard-Specs-Desktop-Imperial.png', groups:[
+      ['Хөтлөгч',[['Явах зай (EPA тооцоо)','348 миль'],['Хурдлалт','0-60 миль/ц 6.8 сек'],['Хөтлөгч',RWD]]],
+      ['Хэмжээ',[['Жин (суурь масс)','4,061 фунт'],['Ачааны багтаамж','74 куб фут'],['Обуд','18" эсвэл 19"'],['Суудал','5 суудал'],['Дэлгэц','16" төв мэдрэгч дэлгэц'],['Газраас өндөр','6.4"'],['Нийт өргөн',width('78')],['Нийт өндөр','63.8"'],['Нийт урт','188.7"']]],
+      charging(225,['Цэнэглэх хурд<sup>7</sup>','15 минутад 166 миль хүртэл нэмнэ']),
+      warranty('100,000')]}},
+    notes:[PRICE_NOTE,'Засгийн газрын 5 одтой аюулгүй байдлын үнэлгээ нь АНУ-ын Үндэсний хурдны замын хөдөлгөөний аюулгүй байдлын газрын (NHTSA) Шинэ машины үнэлгээний хөтөлбөрийн (www.SaferCar.gov) нэг хэсэг юм.','2026 оны 3-р сарын 25-ны байдлаарх 2026 оны загварын EPA MPGe мэдээлэлд үндэслэсэн, 18 инчийн обудтай 2026 Model Y RWD-д хамаарна.','Гуравдагч талын захиалга шаардлагатай байж болно.',FSD_NOTE,EQUIP_NOTE,RANGE_NOTE]},
+  yl:{title:'Model Y L Premium', variants:{
+    'Бүх дугуйн хөтлөгч':{img:'Model-Y-L-Specs-Desktop-LHD-US.png', groups:[
+      ['Хөтлөгч',[['Явах зай (EPA тооцоо)','332 миль'],['Хурдлалт','0-60 миль/ц 4.4 сек'],['Хөтлөгч',AWD]]],
+      ['Хэмжээ',[['Жин (суурь масс)','4,612 фунт'],['Ачааны багтаамж','89 куб фут'],['Обуд','19" эсвэл 20"'],['Суудал','6 хүртэл суудал'],['Дэлгэц','16" төв мэдрэгч дэлгэц<br>8" хоёрдугаар эгнээний мэдрэгч дэлгэц'],['Газраас өндөр','6.7"'],['Нийт өргөн',width('78')],['Нийт өндөр','65.7"'],['Нийт урт','195.6"']]],
+      charging(250,['Цэнэглэх хурд','15 минутад 172 миль хүртэл нэмнэ<sup>2</sup>']),
+      warranty('120,000')]}},
+    shown:'Зурагт үзүүлсэн машин нь зөвхөн жишээ зориулалттай. Бодит загвар өөр байж болно. Гадаад зах зээлийн загварыг үзүүлэв.',
+    notes:[PRICE_NOTE,RANGE_NOTE,'Дунд болон хойд эгнээний суудлыг хавтгай эвхсэн үеийн ачааны дээд багтаамж.',EQUIP_NOTE,'Бүрэн бие даан жолоодох чадвар ашиглах үед жолооч үргэлж анхааралтай байх шаардлагатай бөгөөд энэ нь машиныг бүрэн автомат болгодоггүй.']}
+};
+
+/* ---------- Render: specs ---------- */
+function renderSpecs(el){
+  const s = SPECS[el.dataset.specs], names = Object.keys(s.variants);
+  el.innerHTML = `<section class="specs"><div class="wrap">
+    <h2><strong>${s.title}</strong> үзүүлэлтүүд</h2>
+    ${names.length>1 ? `<div class="spec-toggle">${names.map((n,i)=>`<button class="${i?'':'active'}" data-v="${n}">${n}</button>`).join('')}</div>` : `<p class="spec-sub">${names[0]}</p>`}
+    <div class="spec-grid"><div class="spec-body"></div><div class="spec-img"><img alt="${s.title} үзүүлэлтүүд"></div></div>
+    <div class="notes"><p>${s.shown || 'Зурагт үзүүлсэн машин нь зөвхөн жишээ зориулалттай. Бодит загвар өөр байж болно.'}</p>
+      ${s.notes.map((n,i)=>`<p>${i+1} ${n}</p>`).join('')}<p>${CONNECTIVITY}</p></div>
+  </div></section>`;
+  const body = el.querySelector('.spec-body'), img = el.querySelector('.spec-img img');
+  const show = n => {
+    const v = s.variants[n];
+    img.src = IMG(v.img);
+    body.innerHTML = v.groups.map(([h,rows,extra])=>`<div class="spec-group"><h5>${h}</h5>
+      <dl class="spec-rows">${rows.map(([k,val])=>`<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>
+      ${extra?`<p style="margin-top:14px;font-size:14px" class="link">${extra}</p>`:''}</div>`).join('') +
+      `<div class="spec-group"><button class="btn btn-outline">Загваруудыг харьцуулах</button></div>`;
+  };
+  el.querySelectorAll('.spec-toggle button').forEach(b=>b.onclick=()=>{
+    el.querySelectorAll('.spec-toggle button').forEach(x=>x.classList.toggle('active',x===b)); show(b.dataset.v);
+  });
+  show(names[0]);
+}
+
+/* ---------- Render: FSD + Power blocks (shared content, with video) ---------- */
+function renderFSD(el){
+  const n = el.dataset.fsd;
+  const title = el.dataset.fsdTitle || 'Аяллын ирээдүй бол бие даасан жолоодлого';
+  const text = el.dataset.fsdText || 'Саад хэт ойртоход ажилладаг автомат яаралтай тоормос, эгнээндээ байлгах эгнээнээс гарахаас сэргийлэх систем зэрэг идэвхтэй аюулгүй байдлын системтэй. Бүрэн бие даан жолоодлого (хяналттай) руу шинэчилж, илүү олон боломжийг нээгээрэй.';
+  const cam = el.dataset.fsdCam || 'Илүү аюулгүй байдал, хялбар зогсоол болон жолоочид туслах боломжуудад зориулсан сайжруулсан харагдац.';
+  el.innerHTML = `<section class="feature dark"><div class="wrap">
+    <div class="center"><h2 class="big">${title}</h2><p class="lead">${text} <span class="link">Дэлгэрэнгүй</span></p></div>
+    <div class="media full-img" data-video="q_auto/Model-Y-Future-of-Travel-is-Autonomous-V15-Desktop.mp4" data-poster="Model-Y-Future-of-Travel-is-Autonomous-V15-Desktop-Poster.jpg"></div>
+    <div class="cols">
+      <div class="col"><h4>Бүрэн бие даан жолоодлого (хяналттай)</h4><p>Таны идэвхтэй хяналт дор илүү идэвхтэй чиглүүлэг, туслалцаатай жолоодлого өгөхөөр бүтээгдсэн жолоочид туслах дэвшилтэт боломжуудын цогц.<sup>${n}</sup></p></div>
+      <div class="col"><h4>Урд харсан камерууд</h4><p>${cam}</p></div>
+      <div class="col"><h4>Харалган бүсийн хяналт</h4><p>Гэрэлтэх сэрэмжлүүлгийн дохио болон дэлгэцэн дээрх дүрслэл эргэн тойрноо аюулгүй шалгахад тусална.</p></div>
+    </div></div></section>`;
+}
+function renderPower(el){
+  const n = el.dataset.power;
+  el.innerHTML = `<section class="feature"><div class="wrap"><div class="cols" style="margin-top:0">
+    <div class="col"><div class="media" data-video="q_auto/Model-Y-V2L-Desktop.mp4" data-poster="Model-Y-V2L-Desktop-Poster.jpg"></div><h4>Хаана ч эрчим хүч</h4><p>Машинаа зөөврийн цэнэглэгч болгоорой. Машиныхаа батерей болон Tesla Outlet Adapter-ээр гэрэл, зөөврийн компьютер зэрэг төхөөрөмж, хөргөгч, халаагуур, цахилгаан багаж зэрэг цахилгаан хэрэгслээ тэжээгээрэй.</p></div>
+    <div class="col"><div class="media" data-video="q_auto/Model-Y-V2H-Desktop.mp4" data-poster="Model-Y-V2H-Desktop-Poster.jpg"></div><h4>Хуваалцахад хүрэлцэхүйц эрчим хүч</h4><p>Машиныхаа батерей болон Tesla Outlet Adapter-ээр өрөөний халаагуур, цахилгаан дугуй, цахилгаан багаж зэрэг бусад төхөөрөмж, хэрэгслээ тэжээгээрэй.<sup>${n}</sup> <span class="link">Powerwall 3</span>-тай бол машиныхаа батерейд хуримтлагдсан эрчим хүчийг ашиглан гэрийнхээ нөөц тэжээлийн хугацааг уртасгах боломжтой. <span class="link">Дэлгэрэнгүй</span></p></div>
+  </div></div></section>`;
+}
+document.querySelectorAll('[data-specs]').forEach(renderSpecs);
+document.querySelectorAll('[data-fsd]').forEach(renderFSD);
+document.querySelectorAll('[data-power]').forEach(renderPower);
+
+/* ---------- Videos: build, play only while visible ---------- */
+const io = new IntersectionObserver(entries=>entries.forEach(e=>{
+  const v = e.target;
+  if(e.isIntersecting && !v.dataset.userPaused){ v.play().catch(()=>{}); } else { v.pause(); }
+}),{threshold:.25});
+document.querySelectorAll('[data-video]').forEach(box=>{
+  const v = document.createElement('video');
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+  v.setAttribute('muted',''); v.setAttribute('playsinline','');
+  if(box.dataset.poster) v.poster = IMG(box.dataset.poster);
+  v.src = VID(box.dataset.video);
+  const t = document.createElement('button');
+  t.className = 'vid-toggle'; t.setAttribute('aria-label','Видеог зогсоох/тоглуулах'); t.textContent = '❚❚';
+  t.onclick = () => {
+    if(v.paused){ delete v.dataset.userPaused; v.play().catch(()=>{}); } else { v.dataset.userPaused = '1'; v.pause(); }
+  };
+  v.addEventListener('play',()=>t.textContent='❚❚');
+  v.addEventListener('pause',()=>t.textContent='▶');
+  box.append(v,t);
+  io.observe(v);
+});
+
+/* ---------- Explore tabs → switch model content ---------- */
+const exImg = document.getElementById('exploreImg');
+function selectModel(key){
+  const m = MODELS[key];
+  document.querySelectorAll('#modelTabs button').forEach(b=>b.classList.toggle('active',b.dataset.model===key));
+  exImg.style.opacity = 0;
+  setTimeout(()=>{ exImg.src = IMG(m.img); exImg.style.opacity = 1; },150);
+  document.getElementById('exploreName').innerHTML = m.name + (m.sub?`<small>${m.sub}</small>`:'');
+  document.getElementById('exploreStats').innerHTML = m.stats.map(([v,u,l])=>`<div class="stat"><b>${v}</b><i>${u}</i><p>${l}</p></div>`).join('');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
+}
+document.querySelectorAll('#modelTabs button').forEach(b=>b.onclick=()=>selectModel(b.dataset.model));
+selectModel('premium');
+
+/* ---------- Hero carousel ---------- */
+const slides = [...document.querySelectorAll('.hero-slide')], dots = document.querySelector('.hero-dots');
+let cur = 0, timer;
+slides.forEach((_,i)=>{ const d=document.createElement('button'); d.setAttribute('aria-label','Слайд '+(i+1)); d.onclick=()=>{go(i);restart();}; dots.appendChild(d); });
+function go(i){ cur=(i+slides.length)%slides.length; slides.forEach((s,j)=>s.classList.toggle('active',j===cur)); [...dots.children].forEach((d,j)=>d.classList.toggle('active',j===cur)); }
+function restart(){ clearInterval(timer); timer=setInterval(()=>go(cur+1),6000); }
+go(0); restart();
+
+/* ---------- Meet carousel arrows ---------- */
+const track = document.getElementById('meetTrack');
+document.querySelectorAll('.meet-nav button').forEach(b=>b.onclick=()=>track.scrollBy({left:b.dataset.dir*(track.querySelector('.meet-card').offsetWidth+16),behavior:'smooth'}));
+</script>
+</body>
+</html>
