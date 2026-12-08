@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Брэндийн өнгө, фонт — design token-ууд */
+@theme {
+  --color-ink: #171a20;          /* үндсэн текст, бараан хэсэг */
+  --color-muted: #5c5e62;        /* туслах текст */
+  --color-muted-dark: #b5b7ba;   /* бараан дэвсгэр дээрх туслах текст */
+  --color-line: #d0d1d2;         /* хуваах шугам */
+  --color-line-dark: #393c41;    /* бараан дэвсгэр дээрх шугам */
+  --color-soft: #f4f4f4;         /* цайвар дэвсгэр */
+  --color-soft-hover: #e6e6e6;
+  --color-brand: #3e6ae1;        /* брэндийн цэнхэр (үндсэн товч) */
+  --color-brand-hover: #3457b1;
+  --color-media: #111111;        /* зураг/видео ачаалагдах хүртэлх дэвсгэр */
+  --color-placeholder: #dddddd;
+
+  --font-sans: "Gotham SSm", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+  sup {
+    font-size: 0.6em;
+    margin-left: 1px;
+    vertical-align: super;
+    position: static;
+    line-height: inherit;
+  }
+}
+
+@utility wrap {
+  width: min(1300px, 92%);
+  margin-inline: auto;
+}

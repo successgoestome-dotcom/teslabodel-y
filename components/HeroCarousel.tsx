@@ -1,0 +1,72 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { heroSlides } from "@/data/site";
+import { IMG, cx } from "@/lib/cx";
+import { Button } from "./Button";
+import { TextLink } from "./TextLink";
+import { heroCopy, heroCtas, heroTitle } from "./ui";
+
+export function HeroCarousel() {
+  const [cur, setCur] = useState(0);
+  const timer = useRef<ReturnType<typeof setInterval>>(undefined);
+
+  const restart = useCallback(() => {
+    clearInterval(timer.current);
+    timer.current = setInterval(() => setCur((c) => (c + 1) % heroSlides.length), 6000);
+  }, []);
+
+  useEffect(() => {
+    restart();
+    return () => clearInterval(timer.current);
+  }, [restart]);
+
+  return (
+    <header className="relative h-[calc(100vh-40px)] min-h-[560px] overflow-hidden bg-black">
+      {heroSlides.map((s, i) => (
+        <div
+          key={s.title}
+          className={cx(
+            "absolute inset-0 transition-opacity duration-[900ms] ease-[ease]",
+            i === cur ? "z-[1] opacity-100" : "opacity-0",
+          )}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="h-full w-full object-cover" src={IMG(s.img)} alt={s.title} />
+          <div className={cx(heroCopy, "bottom-[12%]")}>
+            <h1 className={heroTitle}>{s.title}</h1>
+            <p className="mt-[6px] text-[15px]">{s.captionIsLink ? <TextLink>{s.caption}</TextLink> : s.caption}</p>
+            <div className={heroCtas}>
+              <Button variant="primary">Одоо захиалах</Button>
+              <Button variant="light">Загваруудыг харьцуулах</Button>
+            </div>
+          </div>
+        </div>
+      ))}
+      {/* Цэг нь 8px харагдах ч дарагдах талбай нь 18×44px (хуруугаар дарахад хангалттай).
+          Товчнууд хоорондоо зайгүй, 18px өргөн тул цэгүүдийн хоорондох зай өмнөх шигээ 10px. */}
+      <div className="absolute bottom-[calc(4%-18px)] left-1/2 z-[3] flex -translate-x-1/2">
+        {heroSlides.map((s, i) => (
+          <button
+            key={s.title}
+            type="button"
+            aria-label={`Слайд ${i + 1}`}
+            aria-current={i === cur}
+            onClick={() => {
+              setCur(i);
+              restart();
+            }}
+            className="group flex h-11 w-[18px] items-center justify-center"
+          >
+            <span
+              className={cx(
+                "h-2 w-2 rounded-full transition-colors",
+                i === cur ? "bg-white" : "bg-white/45 group-hover:bg-white/80",
+              )}
+            />
+          </button>
+        ))}
+      </div>
+    </header>
+  );
+}
