@@ -10,15 +10,15 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
  *  - "?from=home" — нүүр хуудаснаас орж ирсэн: document.referrer-ийн origin-ийг хадгална.
  *  - "?home=<url>" — өөр загварын сайтаас энэ цэсээр орж ирсэн: тэр хаягийг хадгална.
  * Хадгалсны дараа параметрийг URL-аас арилгана. Шууд орж ирсэн үед NEXT_PUBLIC_HOME_URL,
- * тэр байхгүй бол localhost:3000 руу заана.
+ * тэр байхгүй бол интернэт дээр tesla-home-flame.vercel.app, компьютер дээр localhost:3000 руу заана.
  *
  * Энэ файл таван сайтад ижилхэн байгаа. Өөрчлөх бол бүгдэд нь өөрчилнө үү.
  */
-const FALLBACK = process.env.NEXT_PUBLIC_HOME_URL || "http://localhost:3000/";
 const KEY = "tesla-home-url";
 
 // `npm run dev` үед (компьютер дээр) Vercel биш, компьютер дээрх сайтууд руу (local порт) шилжинэ.
 const DEV = process.env.NODE_ENV === "development";
+const FALLBACK = process.env.NEXT_PUBLIC_HOME_URL || (DEV ? "http://localhost:3000/" : "https://tesla-home-flame.vercel.app/");
 const SITES = [
   { name: "Model Y", url: "https://teslabodel-y.vercel.app/", local: "http://localhost:3001/" },
   { name: "Model 3", url: "https://teslamodel-3.vercel.app/", local: "http://localhost:3002/" },
