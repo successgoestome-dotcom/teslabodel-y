@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 
 /**
  * Нэгдсэн нүүр хуудас (tesla-home) руу шилжих цэс — баруун доод буланд байнга харагдана.
@@ -44,7 +44,24 @@ export function HomeButton() {
   const [home, setHome] = useState(FALLBACK);
   const [here, setHere] = useState("");
   const [open, setOpen] = useState(false);
+  /** Дарсан холбоосын href — өөр сайт ачаалагдаж байх хооронд "Ачаалж байна…" харуулна. */
+  const [loading, setLoading] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
+
+  // Хөтчийн "Буцах" товчоор (bfcache-ээс) эргэж ирэхэд ачааллын төлөвийг арилгана
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setLoading(null);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
+
+  /** Энгийн дарах үед л ачааллын төлөв; Ctrl/⌘/Shift/дунд товч (шинэ таб) бол хуудас хэвээр үлдэнэ. */
+  const onNavigate = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    setLoading(href);
+  };
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -109,8 +126,9 @@ export function HomeButton() {
             color: "#fff",
           }}
         >
-          <a href={home} style={item(true)} className="tesla-home-item">
+          <a href={home} onClick={onNavigate(home)} aria-busy={loading === home} style={item(true)} className="tesla-home-item">
             <span aria-hidden="true">←</span> Нүүр хуудас
+            {loading === home && <Loading />}
           </a>
           <div style={{ height: 1, margin: "6px 8px", background: "rgba(255,255,255,0.15)" }} />
           <div style={{ padding: "6px 12px 4px", fontSize: 11, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.5)" }}>
@@ -118,16 +136,20 @@ export function HomeButton() {
           </div>
           {SITES.map((s) => {
             const current = here !== "" && new URL(s.url).origin === here;
+            const href = current ? "/" : siteHref(s.url);
             return (
               <a
                 key={s.url}
-                href={current ? "/" : siteHref(s.url)}
+                href={href}
+                onClick={current ? undefined : onNavigate(href)}
                 aria-current={current ? "page" : undefined}
+                aria-busy={loading === href}
                 style={item(current)}
                 className="tesla-home-item"
               >
                 {s.name}
                 {current && <span style={{ marginLeft: "auto", fontSize: 12, fontWeight: 400, color: "rgba(255,255,255,0.55)" }}>энд байна</span>}
+                {loading === href && <Loading />}
               </a>
             );
           })}
@@ -156,12 +178,53 @@ export function HomeButton() {
           cursor: "pointer",
         }}
       >
-        <span aria-hidden="true" style={{ fontSize: 16 }}>{open ? "✕" : "☰"}</span>
-        Цэс
+        {loading ? (
+          <>
+            <Spinner />
+            Ачаалж байна…
+          </>
+        ) : (
+          <>
+            <span aria-hidden="true" style={{ fontSize: 16 }}>{open ? "✕" : "☰"}</span>
+            Цэс
+          </>
+        )}
       </button>
 
-      <style>{`.tesla-home-item:hover,.tesla-home-item:focus-visible{background:rgba(255,255,255,0.1)!important}`}</style>
+      <style>{`.tesla-home-item:hover,.tesla-home-item:focus-visible{background:rgba(255,255,255,0.1)!important}
+@keyframes tesla-home-spin{to{transform:rotate(360deg)}}
+.tesla-home-spinner{animation:tesla-home-spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.tesla-home-spinner{animation-duration:2.4s}}`}</style>
     </div>
+  );
+}
+
+/** 14px эргэлддэг цагираг (өнгийг эцгээс авна). */
+function Spinner() {
+  return (
+    <span
+      aria-hidden="true"
+      className="tesla-home-spinner"
+      style={{
+        display: "inline-block",
+        width: 14,
+        height: 14,
+        flex: "none",
+        borderRadius: 999,
+        border: "2px solid currentColor",
+        borderRightColor: "transparent",
+      }}
+    />
+  );
+}
+
+/** Цэсний мөрийн баруун талд: эргэлддэг цагираг + "Ачаалж байна…". */
+function Loading() {
+  return (
+    <span role="status" style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 400, color: "rgba(255,255,255,0.7)" }}>
+      <Spinner />
+      Ачаалж байна…
+    </span>
   );
 }
 
