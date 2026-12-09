@@ -165,6 +165,18 @@ export const MOTIONS: Motion[] = [
     reduced: "—",
     note: "Transition байхгүй: шууд солигдоно",
   },
+  {
+    name: "Loading Spinner",
+    slug: "loading-spinner",
+    scale: "micro",
+    purpose: "Дарах хариу",
+    triggers: ["Дарах"],
+    desc: "Цэсээр өөр сайт руу шилжихэд дарсан мөр болон “Цэс” товч “◠ Ачаалж байна…” болж, дараагийн сайт нээгдэх хүртэл эргэлдэнэ. Буцах товчоор эргэж ирэхэд арилна",
+    where: ["components/HomeButton.tsx"],
+    config: "14px цагираг, 2px хүрээ, баруун тал ил · rotate 360° 800ms linear infinite",
+    reduced: "Зогсохгүй, 3 дахин удаан эргэлдэнэ (2.4s)",
+    note: "Ctrl/⌘/дунд товчоор шинэ таб нээхэд төлөв үүсэхгүй",
+  },
 ];
 
 export function MotionLab() {

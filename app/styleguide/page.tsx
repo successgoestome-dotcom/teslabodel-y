@@ -615,10 +615,21 @@ export default function StyleguidePage() {
           <span className="inline-flex h-10 items-center gap-2 rounded-full bg-[rgba(23,26,32,0.8)] px-4 text-[14px] font-medium text-white shadow-[0_4px_16px_rgba(0,0,0,0.2)] ring-1 ring-white/20">
             ☰ Цэс
           </span>
+          <span className="inline-flex h-10 items-center gap-2 rounded-full bg-[rgba(23,26,32,0.8)] px-4 text-[14px] font-medium text-white shadow-[0_4px_16px_rgba(0,0,0,0.2)] ring-1 ring-white/20">
+            <span
+              aria-hidden="true"
+              className="inline-block size-[14px] animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:[animation-duration:2.4s]"
+            />
+            Ачаалж байна…
+          </span>
         </div>
         <ul className="mt-6">
           <Row name="Navbar.tsx" note="Дээд баннер: ink дэвсгэр, 14px, урамшууллын бичвэр + TextLink." />
           <Row name="HomeButton.tsx" note="Баруун доод буланд тогтмол. Нүүр хуудас ба таван загварын сайт руу шилжих цэс. Таван репод ижилхэн." />
+          <Row
+            name="Ачаалж буй төлөв"
+            note="Цэсээр өөр сайт руу шилжихэд дарсан мөр болон “Цэс” товч “◠ Ачаалж байна…” болно (aria-busy, role=status). Буцах товчоор эргэж ирэхэд арилна; Ctrl/⌘/дунд товч үед үүсэхгүй."
+          />
           <Row name="Footer.tsx" note="Төвд 12px muted холбоосын мөр + 900px өргөнтэй хуулийн тайлбар." />
         </ul>
       </section>
