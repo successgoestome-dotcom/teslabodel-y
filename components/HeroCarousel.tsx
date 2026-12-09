@@ -9,6 +9,10 @@ import { heroCopy, heroCtas, heroTitle } from "./ui";
 
 export function HeroCarousel() {
   const [cur, setCur] = useState(0);
+  // Эхний зураг ачаалагдтал слайд солихгүй: удаан интернэттэй үед эхний слайд
+  // харагдахаас өмнө дараагийнх руу шилжчихгүй байх
+  const [ready, setReady] = useState(false);
+  const firstImg = useRef<HTMLImageElement>(null);
   const timer = useRef<ReturnType<typeof setInterval>>(undefined);
 
   const restart = useCallback(() => {
@@ -16,10 +20,16 @@ export function HeroCarousel() {
     timer.current = setInterval(() => setCur((c) => (c + 1) % heroSlides.length), 6000);
   }, []);
 
+  // Hydration-оос өмнө ачаалагдсан (cache) зурагт onLoad дуудагдахгүй тул шууд шалгана
   useEffect(() => {
+    if (firstImg.current?.complete) setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     restart();
     return () => clearInterval(timer.current);
-  }, [restart]);
+  }, [ready, restart]);
 
   return (
     <header className="relative h-[calc(100vh-40px)] min-h-[560px] overflow-hidden bg-black">
@@ -32,7 +42,15 @@ export function HeroCarousel() {
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="h-full w-full object-cover" src={IMG(s.img)} alt={s.title} />
+          <img
+            ref={i === 0 ? firstImg : undefined}
+            className="h-full w-full object-cover"
+            src={IMG(s.img)}
+            alt={s.title}
+            fetchPriority={i === 0 ? "high" : "low"}
+            onLoad={i === 0 ? () => setReady(true) : undefined}
+            onError={i === 0 ? () => setReady(true) : undefined}
+          />
           <div className={cx(heroCopy, "bottom-[12%]")}>
             <h1 className={heroTitle}>{s.title}</h1>
             <p className="mt-[6px] text-[15px]">{s.captionIsLink ? <TextLink>{s.caption}</TextLink> : s.caption}</p>

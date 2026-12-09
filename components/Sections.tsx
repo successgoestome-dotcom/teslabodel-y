@@ -22,7 +22,7 @@ function Cols({ items, dark, flush }: { items: Item[]; dark?: boolean; flush?: b
   );
 }
 
-function SectionView({ s, model }: { s: Section; model: Model }) {
+export function SectionView({ s, model }: { s: Section; model: Model }) {
   switch (s.kind) {
     case "feature":
       return (

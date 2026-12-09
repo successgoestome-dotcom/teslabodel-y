@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { footerItems } from "@/data/site";
 
 export function Footer() {
@@ -10,6 +11,11 @@ export function Footer() {
               {item}
             </li>
           ))}
+          <li>
+            <Link href="/styleguide" className="text-ink underline-offset-2 hover:underline">
+              Styleguide
+            </Link>
+          </li>
         </ul>
         <div className="mx-auto grid max-w-[900px] gap-[14px] text-left">
           <p>
