@@ -1,9 +1,12 @@
 import type { Item, Model, Section } from "@/data/types";
 import { IMG, cx } from "@/lib/cx";
-import { Button } from "./Button";
+import Link from "next/link";
+import { Button, buttonClass } from "./Button";
 import { Media } from "./Media";
 import { SpecsSection } from "./SpecsSection";
 import { TextLink } from "./TextLink";
+import { RevealText } from "./RevealText";
+import { TiltCard } from "./TiltCard";
 import { bigTitle, heroCopy, heroCtas, heroTitle, lead, section, subTitle } from "./ui";
 
 const mutedOn = (dark?: boolean) => (dark ? "text-muted-dark" : "text-muted");
@@ -29,7 +32,9 @@ export function SectionView({ s, model }: { s: Section; model: Model }) {
         <section className={cx(section, s.dark && "bg-ink text-white")}>
           <div className="wrap">
             <div className="text-center">
-              <h2 className={bigTitle}>{s.title}</h2>
+              <h2 className={bigTitle}>
+                <RevealText text={s.title} />
+              </h2>
               {s.lead && <p className={cx(lead, mutedOn(s.dark))}>{s.lead}</p>}
             </div>
             {s.media && <Media media={s.media} full />}
@@ -60,13 +65,25 @@ export function SectionView({ s, model }: { s: Section; model: Model }) {
           >
             <Media media={s.media} className={cx(s.reverse && "order-2 max-[900px]:order-none")} />
             <div>
-              <h2 className={cx(subTitle, "font-medium")}>{s.title}</h2>
+              <h2 className={cx(subTitle, "font-medium")}>
+                <RevealText text={s.title} />
+              </h2>
               {s.paragraphs.map((p, i) => (
                 <p key={i} className="mt-[14px] text-[15px] text-muted">
                   {p}
                 </p>
               ))}
-              {s.items && (
+              {s.items && s.bento && (
+                <div className="mt-6 grid grid-cols-2 gap-3 max-[500px]:grid-cols-1">
+                  {s.items.map((it) => (
+                    <TiltCard key={it.title} className="rounded-lg bg-soft p-5">
+                      <h4 className="text-[16px] font-medium">{it.title}</h4>
+                      <p className="mt-1 text-[14px] text-muted">{it.text}</p>
+                    </TiltCard>
+                  ))}
+                </div>
+              )}
+              {s.items && !s.bento && (
                 <div className="mt-5">
                   {s.items.map((it) => (
                     <div key={it.title} className="border-t border-line py-[18px]">
@@ -86,7 +103,9 @@ export function SectionView({ s, model }: { s: Section; model: Model }) {
         <section className={cx(section, "bg-ink text-white")}>
           <div className="wrap">
             <div className="text-center">
-              <h2 className={bigTitle}>{s.title ?? "Аяллын ирээдүй бол бие даасан жолоодлого"}</h2>
+              <h2 className={bigTitle}>
+                <RevealText text={s.title ?? "Аяллын ирээдүй бол бие даасан жолоодлого"} />
+              </h2>
               <p className={cx(lead, "text-muted-dark")}>
                 {s.text ??
                   "Саад хэт ойртоход ажилладаг автомат яаралтай тоормос, эгнээндээ байлгах эгнээнээс гарахаас сэргийлэх систем зэрэг идэвхтэй аюулгүй байдлын системтэй. Бүрэн бие даан жолоодлого (хяналттай) руу шинэчилж, илүү олон боломжийг нээгээрэй."}{" "}
@@ -157,6 +176,44 @@ export function SectionView({ s, model }: { s: Section; model: Model }) {
         </section>
       );
 
+    case "interior":
+      return (
+        <section className={cx(section, "bg-ink text-white")}>
+          <div className="wrap">
+            <div className="text-center">
+              <h2 className={bigTitle}>
+                <RevealText text="Салоны инноваци" />
+              </h2>
+              <p className={cx(lead, "text-muted-dark")}>
+                Илүүц товчлуургүй, цэвэр шугамтай салон. Технологи нь таны тав тухын төлөө чимээгүйхэн ажиллана.
+              </p>
+            </div>
+            <Cols
+              dark
+              items={[
+                {
+                  title: "16 инчийн төв дэлгэц",
+                  text: "Навигаци, хөгжим, тохиргоо бүгд нэг дор. Хойд эгнээнд 8 инчийн тусдаа дэлгэцтэй.",
+                },
+                {
+                  title: "Ambient гэрэлтүүлэг",
+                  text: "Самбар, хаалгыг дагасан гэрлийн зурвас салоныг шөнө зөөлөн гэрэлтүүлнэ.",
+                },
+                {
+                  title: "Бүтэн шилэн дээвэр",
+                  text: "Тэнгэр рүү нээлттэй харагдах ч нарны хэт ягаан туяа, дулааныг шүүнэ.",
+                },
+              ]}
+            />
+            <div className={heroCtas}>
+              <Link href="/interior" className={buttonClass("light")}>
+                Дэлгэрэнгүй танилцах
+              </Link>
+            </div>
+          </div>
+        </section>
+      );
+
     case "specs":
       return <SpecsSection title={model.name} specs={model.specs} />;
   }
@@ -173,7 +230,9 @@ export function ModelPanel({ model }: { model: Model }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="h-full w-full object-cover" src={IMG(model.end.img)} alt={model.name} />
         <div className={cx(heroCopy, "top-[12%]")}>
-          <h1 className={heroTitle}>{model.name}</h1>
+          <h1 className={heroTitle}>
+            <RevealText text={model.name} />
+          </h1>
           {model.end.sub && <p className="mt-[6px] text-[15px]">{model.end.sub}</p>}
           <div className={heroCtas}>
             <Button variant="light">Өөрийнхөө машиныг загварчлах</Button>

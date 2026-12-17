@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { heroSlides } from "@/data/site";
 import { IMG, cx } from "@/lib/cx";
-import { Button } from "./Button";
+import { MagneticButton } from "./MagneticButton";
+import { RevealText } from "./RevealText";
 import { TextLink } from "./TextLink";
 import { heroCopy, heroCtas, heroTitle } from "./ui";
 
@@ -31,6 +32,22 @@ export function HeroCarousel() {
     return () => clearInterval(timer.current);
   }, [ready, restart]);
 
+  // Товч дарахад 3 сек loading харуулна (одоохондоо линк байхгүй). Энэ хооронд слайд
+  // солигдвол товч нь харагдахаа болих тул автомат солилтыг түр зогсооно.
+  const [loading, setLoading] = useState<string | null>(null);
+  const loadTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(loadTimer.current), []);
+
+  const press = (key: string) => {
+    if (loading) return;
+    setLoading(key);
+    clearInterval(timer.current);
+    loadTimer.current = setTimeout(() => {
+      setLoading(null);
+      restart();
+    }, 3000);
+  };
+
   return (
     <header className="relative h-[calc(100vh-40px)] min-h-[560px] overflow-hidden bg-black">
       {heroSlides.map((s, i) => (
@@ -52,11 +69,17 @@ export function HeroCarousel() {
             onError={i === 0 ? () => setReady(true) : undefined}
           />
           <div className={cx(heroCopy, "bottom-[12%]")}>
-            <h1 className={heroTitle}>{s.title}</h1>
+            <h1 className={heroTitle}>
+              <RevealText text={s.title} play={i === cur} />
+            </h1>
             <p className="mt-[6px] text-[15px]">{s.captionIsLink ? <TextLink>{s.caption}</TextLink> : s.caption}</p>
             <div className={heroCtas}>
-              <Button variant="primary">Одоо захиалах</Button>
-              <Button variant="light">Загваруудыг харьцуулах</Button>
+              <MagneticButton variant="primary" loading={loading === `${i}-order`} onClick={() => press(`${i}-order`)}>
+                Одоо захиалах
+              </MagneticButton>
+              <MagneticButton variant="light" loading={loading === `${i}-compare`} onClick={() => press(`${i}-compare`)}>
+                Загваруудыг харьцуулах
+              </MagneticButton>
             </div>
           </div>
         </div>

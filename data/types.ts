@@ -21,9 +21,20 @@ export type Section =
       cols?: Item[];
       figures?: Figure[];
     }
-  | { kind: "split"; reverse?: boolean; title: string; paragraphs: ReactNode[]; media: MediaSpec; items?: Item[] }
+  | {
+      kind: "split";
+      reverse?: boolean;
+      title: string;
+      paragraphs: ReactNode[];
+      media: MediaSpec;
+      items?: Item[];
+      /** true бол items-ийг жагсаалт биш, 3D tilt-тэй bento карт (2×2) болгож харуулна */
+      bento?: boolean;
+    }
   | { kind: "fsd"; note: string; title?: string; text?: string; cam?: string }
   | { kind: "power"; note: string }
+  /** Салоны инновацийн хэсэг; "Дэлгэрэнгүй танилцах" нь /interior хуудас руу орно */
+  | { kind: "interior" }
   | { kind: "specs" };
 
 export type SpecRow = { label: ReactNode; value: ReactNode };

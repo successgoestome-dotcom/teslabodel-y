@@ -2,6 +2,7 @@ import { models } from "@/data/models";
 import { HeroCarousel } from "./HeroCarousel";
 import { MeetCarousel } from "./MeetCarousel";
 import { ModelExplorer } from "./ModelExplorer";
+import { RevealText } from "./RevealText";
 import { ModelPanel } from "./Sections";
 import { bigTitle, lead, section } from "./ui";
 
@@ -13,7 +14,9 @@ export function ProductPage({ slug }: { slug: string }) {
 
       <section className={section}>
         <div className="wrap text-center">
-          <h2 className={bigTitle}>Model Y-тэй танилцаарай</h2>
+          <h2 className={bigTitle}>
+            <RevealText text="Model Y-тэй танилцаарай" />
+          </h2>
           <p className="mt-1 text-[15px] text-muted">Цахилгаан дунд оврын SUV</p>
           <p className={`${lead} text-muted`}>Бүх Model Y-д байдаг онцлогуудтай танилцаарай.</p>
         </div>
